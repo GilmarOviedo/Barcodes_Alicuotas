@@ -27,17 +27,19 @@ class ConfiguracionCredenciales:
 class ConfiguracionURL:
     """URLs y endpoints de RedCap."""
     
-    BASE_URL = "https://redcap.prisma.org.pe/redcap_v14.5.11"
+    # Si REDCap se actualiza de versión o cambia el proyecto, cambiar solo estas líneas
+    BASE_URL = "https://redcap.prisma.org.pe/redcap_v16.1.7"
+    PID = 16
     
     @staticmethod
     def url_login():
-        """URL de login."""
-        return f"{ConfiguracionURL.BASE_URL}/index.php?action=login"
+        """URL de login (muestra el formulario y luego entra al proyecto)."""
+        return f"{ConfiguracionURL.BASE_URL}/DataEntry/record_home.php?pid={ConfiguracionURL.PID}"
     
     @staticmethod
     def url_laboratorio(record_id):
         """URL del formulario de laboratorio con códigos de barras."""
         return (
             f"{ConfiguracionURL.BASE_URL}/DataEntry/index.php?"
-            f"pid=19&id={record_id}&page=laboratorio&event_id=59&instance=1"
+            f"pid={ConfiguracionURL.PID}&id={record_id}&page=laboratorio&event_id=59&instance=1"
         )
